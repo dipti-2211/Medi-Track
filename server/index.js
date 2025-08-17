@@ -7,7 +7,7 @@ const connectDb=require("./config/db.js")
 //Importing routes
 const userRouter=require("./routes/user.js")
 const patientRouter=require("./routes/patient.js")
-
+const aiRouter=require("./routes/ai.js")
 
 //Environment variables
 const PORT=process.env.PORT || 3000
@@ -23,7 +23,7 @@ app.use(express.urlencoded({extended:true}))
 //Routes
 app.use("/api/user",userRouter)
 app.use("/api/patient",patientRouter)
-
+app.use("/api/ai",aiRouter)
 
 //Connecting to MongoDB
 connectDb(URI)
