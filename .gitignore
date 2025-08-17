@@ -87,7 +87,7 @@ coverage/
 # =========================
 dump/
 *.bson
-*.json
+
 
 # =========================
 # Certificates / Keys
