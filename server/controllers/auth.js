@@ -1,8 +1,9 @@
-const User = require("../models/user.js")
+const jwt=require("jsonwebtoken")
 //Importing utils
 const sendEmail = require("../utils/sendEmail.js")
 
 //Importing models
+const User = require("../models/user.js")
 const Patient = require("../models/patient.js")
 const MedicalRecord = require("../models/medicalRecords.js")
 const LabReport = require("../models/labReport.js")
@@ -113,7 +114,21 @@ async function handleLogin(req, res) {
         if (!isValidPassword) {
             return res.status(401).json({ message: "Incorrect password" })
         }
-        return res.json({ message: "User logged in successfully" })
+
+        const payLoad={
+            "id": user._id,
+            "username": user.username,
+            "email": user.email,
+        }
+        const token=jwt.sign(payLoad,process.env.JWT_SECRET,{expiresIn:"1d"})
+
+        res.cookie("uid", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict"
+    })
+
+        return res.json({ message: "User logged in successfully", user:user })
     }
     catch (err) {
         console.log(err)
@@ -121,4 +136,18 @@ async function handleLogin(req, res) {
     }
 }
 
-module.exports = { handleSignUp, handleLogin }
+async function handleGetMe(req,res){
+    try{
+        const{username,email}=req.user;
+        return res.json({username,email})
+    }
+    catch(err){
+        res.status(500).json({message : "Error in getting user details",err:err})
+    }
+}
+
+async function handleLogout(req,res){
+    res.clearCookie("uid");
+    res.json({ message: "Logged out successfully" });
+}
+module.exports = { handleSignUp, handleLogin, handleGetMe, handleLogout }

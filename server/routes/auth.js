@@ -1,4 +1,16 @@
 const express=require("express")
-const route=express.Router()
+const router=express.Router()
+const {handleSignUp,handleLogin, handleGetMe, handleLogout}=require('../controllers/auth.js')
+const authMiddleware=require("../middlewares/authMiddleware.js")
+//<-----------------SignUp Route--------------------->
+router.route("/signup").post(handleSignUp)
 
-route.get()
+//<---------------Login Route--------------->
+router.route("/login").post(handleLogin)
+
+//<--------------Authentication--------------->
+router.get("/me",authMiddleware,handleGetMe)
+
+//<----------------Logout Route----------------->
+router.post("/logout",handleLogout)
+module.exports=router

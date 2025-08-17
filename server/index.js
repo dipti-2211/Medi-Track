@@ -3,9 +3,10 @@ dotenv.config()
 const express=require("express")
 const app=express()
 const connectDb=require("./config/db.js")
+const cookieParser = require("cookie-parser")
 
 //Importing routes
-const userRouter=require("./routes/user.js")
+const authRouter=require("./routes/auth.js")
 const patientRouter=require("./routes/patient.js")
 const aiRouter=require("./routes/ai.js")
 
@@ -15,13 +16,14 @@ const URI=process.env.MONGODB_URI
 
 
 //Middlewares
+app.use(cookieParser())
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 
 
 
 //Routes
-app.use("/api/user",userRouter)
+app.use("/api/auth",authRouter)
 app.use("/api/patient",patientRouter)
 app.use("/api/ai",aiRouter)
 
