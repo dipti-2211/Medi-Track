@@ -19,7 +19,7 @@
     "contact": "+91-9123456780",
     "address": "Delhi, India",
     "allergies": ["Dust"],
-    "chronicConditions": ["Asthma"]
+    "chronicConditions": ["Asthma","Diabetes"]
   },
   {
     "abhaId": "3456-7891-0112",

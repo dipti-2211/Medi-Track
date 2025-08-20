@@ -22,11 +22,11 @@ export default function App() {
 
       {/* Protected routes (require login) */}
       <Route
-        // element={
-        //   <ProtectedRoute>
-        //     <MainLayout />
-        //   </ProtectedRoute>
-        // }
+        element={
+          // <ProtectedRoute>
+            <MainLayout />
+          // </ProtectedRoute>
+        }
       >
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/reports" element={<Reports />} />

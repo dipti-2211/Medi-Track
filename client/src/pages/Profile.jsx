@@ -1,18 +1,35 @@
-import { useState } from "react";
+import { useState, useContext, useEffect } from "react";
 import { User, Mail, Phone, MapPin, Droplet, Heart, Edit } from "lucide-react";
+import { AuthContext } from "../context/AuthContext";
 
 export default function Profile() {
+  const { user } = useContext(AuthContext);
   const [editMode, setEditMode] = useState(false);
   const [profile, setProfile] = useState({
-    name: "Anjali Verma",
-    abhaId: "ABHA12345678",
-    email: "anjali@example.com",
-    phone: "+91 9876543210",
-    address: "Hyderabad, India",
-    bloodGroup: "B+",
-    allergies: "Peanuts",
-    conditions: "Asthma",
+    name: "",
+    abhaId: "",
+    email: "",
+    phone: "",
+    address: "",
+    bloodGroup: "",
+    allergies: "",
+    conditions: "",
   });
+
+  useEffect(() => {
+    if (user) {
+      setProfile({
+        name: user.name || "",
+        abhaId: "****"+user.abhaId.slice(-4) || "",
+        email: user.email || "",
+        phone: user.contact || "",
+        address: user.address || "",
+        bloodGroup: user.bloodGroup || "",
+        allergies: user.allergies.join(", ") || "",
+        conditions: user.chronicConditions.join(", ") || "",
+      });
+    }
+  }, [user]);
 
   const handleChange = (e) => {
     setProfile({ ...profile, [e.target.name]: e.target.value });
@@ -22,6 +39,14 @@ export default function Profile() {
     setEditMode(false);
     alert("✅ Profile updated successfully!");
   };
+
+  if (!user) {
+    return (
+      <div className="p-6 min-h-screen bg-gray-50 flex items-center justify-center">
+        <p className="text-gray-500">Loading profile...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 min-h-screen bg-gray-50">

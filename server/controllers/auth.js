@@ -22,11 +22,11 @@ async function handleSignUp(req, res) {
             return res.status(400).json({ message: "Invalid request body format" })
         }
 
-        const { username, password,email, abhaId } = req.body;
-        if (!username || !password ||!email || !abhaId) {
+        const { name, email, abhaId,password } = req.body;
+        if (!name || !password ||!email || !abhaId) {
             return res.status(400).json({ message: "Please fill all the fields" })
         }
-        const existingUser = await User.findOne({ username })
+        const existingUser = await User.findOne({ email })
         if (existingUser) {
             return res.status(409).json({ message: "User already exists! Please Login!" })
         }
@@ -35,7 +35,7 @@ async function handleSignUp(req, res) {
         if (!exists) {
             return res.status(400).json({ message: "Invalid ABHA ID" })
         }
-        const user = new User({ username, password, email, abhaId });
+        const user = new User({ name, email, abhaId,password });
         await user.save();
 
         //Sending welcome email
@@ -105,8 +105,10 @@ async function handleLogin(req, res) {
             return res.status(400).json({ message: "Invalid request body format" })
         }
 
-        const { username, password } = req.body;
-        const user = await User.findOne({ username })
+        const { email, password } = req.body;
+        console.log(req.body)
+        const user = await User.findOne({ email:email })
+        console.log(user)
         if (!user) {
             return res.status(401).json({ message: "User not found" })
         }
@@ -117,16 +119,12 @@ async function handleLogin(req, res) {
 
         const payLoad={
             "id": user._id,
-            "username": user.username,
+            "name": user.name,
             "email": user.email,
         }
         const token=jwt.sign(payLoad,process.env.JWT_SECRET,{expiresIn:"1d"})
 
-        res.cookie("uid", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict"
-    })
+        res.cookie("uid", token, {httpOnly: true, expires : new Date(Date.now()+3600000)})
 
         return res.json({ message: "User logged in successfully", user:user })
     }
@@ -138,8 +136,16 @@ async function handleLogin(req, res) {
 
 async function handleGetMe(req,res){
     try{
-        const{username,email}=req.user;
-        return res.json({username,email})
+        const{name,email}=req.user;
+        const userDetails=await User.findOne({email});
+        if(!userDetails) res.json({message:"No records found"})
+            else
+        {
+        const abhaId=userDetails.abhaId;
+        const patientDetails=await Patient.findOne({abhaId})
+        console.log(patientDetails)
+        res.json(patientDetails)
+    }
     }
     catch(err){
         res.status(500).json({message : "Error in getting user details",err:err})
