@@ -1,7 +1,45 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
+  const [email,setEmail]=useState("")
+  const [password,setPassword]=useState("")
+  const navigate=useNavigate();
+  const handleSubmit=async (e)=>{
+    e.preventDefault();
+    try{
+      const response=await fetch("http://localhost:8000/api/auth/login",{
+        method : "POST",
+        headers:{
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body:  JSON.stringify({
+          email,
+          password,
+        })
+      })
+
+      const data=await response.json();
+       if(response.ok)
+      {
+        toast.success(data.message);
+        setEmail("");
+        setPassword("");
+        navigate("/dashboard")
+      }
+      else
+      {
+        toast.error(data.message);
+      }
+    }
+    catch(error){
+      toast.error(error.message);
+    }
+  }
   return (
     <div className="min-h-screen flex">
       {/* Left Section */}
@@ -37,7 +75,7 @@ export default function Login() {
           <h2 className="text-3xl font-bold text-blue-900 mb-6 text-center">
             Welcome Back 👋
           </h2>
-          <form className="space-y-5">
+          <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
               <label className="block text-left text-gray-700 font-medium">
                 Email
@@ -46,6 +84,7 @@ export default function Login() {
                 type="email"
                 placeholder="Enter your email"
                 className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                onChange={(e)=>setEmail(e.target.value)}
               />
             </div>
             <div>
@@ -56,9 +95,11 @@ export default function Login() {
                 type="password"
                 placeholder="Enter your password"
                 className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
+                onChange={(e)=>setPassword(e.target.value)}
               />
             </div>
             <motion.button
+              type="submit"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               className="w-full py-3 bg-blue-600 text-white font-semibold rounded-xl shadow-md hover:bg-blue-700 transition"
