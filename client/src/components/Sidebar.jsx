@@ -1,8 +1,11 @@
 import { Home, FileText, Brain, Hospital, User, LogOut } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 
 export default function Sidebar() {
   const navigate = useNavigate();
+  const { logout } = useContext(AuthContext);
 
   const menuItems = [
     { name: "Dashboard", icon: <Home size={20} />, path: "/dashboard" },
@@ -12,13 +15,13 @@ export default function Sidebar() {
     { name: "Profile", icon: <User size={20} />, path: "/profile" },
   ];
 
-  const handleLogout = () => {
-    localStorage.removeItem("token"); // clear session
+  const handleLogout = async () => {
+    await logout();
     navigate("/login");
   };
 
   return (
-    <div className="h-screen w-64 bg-gradient-to-b from-blue-600 to-blue-800 text-white flex flex-col justify-between p-4 shadow-xl">
+    <aside className="w-64 bg-gradient-to-b from-blue-600 to-blue-800 text-white flex flex-col justify-between p-4 shadow-xl">
       <div>
         <h1 className="text-2xl font-bold mb-8 text-center">MediTrack</h1>
         <ul className="space-y-4">
@@ -42,6 +45,6 @@ export default function Sidebar() {
         <LogOut size={20} />
         <span>Logout</span>
       </button>
-    </div>
+    </aside>
   );
 }
