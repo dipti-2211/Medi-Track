@@ -10,7 +10,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/auth/me", {
+        const res = await fetch("http://localhost:8000/api/auth/me", {
           method: "GET",
           credentials: "include", // 👈 sends the cookie automatically
         });
@@ -34,7 +34,7 @@ export const AuthProvider = ({ children }) => {
 
   // Login function
   const login = async (credentials) => {
-    const res = await fetch("http://localhost:5000/api/auth/login", {
+    const res = await fetch("http://localhost:8000/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(credentials),
@@ -51,7 +51,7 @@ export const AuthProvider = ({ children }) => {
 
   // Logout function
   const logout = async () => {
-    await fetch("http://localhost:5000/api/auth/logout", {
+    await fetch("http://localhost:8000/api/auth/logout", {
       method: "POST",
       credentials: "include",
     });
