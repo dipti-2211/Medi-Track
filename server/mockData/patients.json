@@ -31,5 +31,27 @@
     "address": "Bengaluru, Karnataka, India",
     "allergies": [],
     "chronicConditions": ["High Cholesterol"]
+  },
+  {
+    "abhaId": "2234-5678-9102",
+    "name": "Sneha Patel",
+    "dob": "1990-12-15",
+    "gender": "Female",
+    "bloodGroup": "A-",
+    "contact": "+91-9123456789",
+    "address": "Ahmedabad, Gujarat, India",
+    "allergies": ["Peanuts", "Latex"],
+    "chronicConditions": ["Asthma"]
+  },
+  {
+    "abhaId": "3234-5678-9103",
+    "name": "Amit Joshi",
+    "dob": "1978-03-10",
+    "gender": "Male",
+    "bloodGroup": "O+",
+    "contact": "+91-9988776655",
+    "address": "Pune, Maharashtra, India",
+    "allergies": [],
+    "chronicConditions": ["Coronary Artery Disease"]
   }
 ]
